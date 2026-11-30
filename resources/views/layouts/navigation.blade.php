@@ -10,4 +10,8 @@
     <x-nav-link :href="route('products.index')" :active="request()->routeIs('products.*')">
         Produk
     </x-nav-link>
+
+    <x-nav-link :href="route('customers.index')" :active="request()->routeIs('customers.*')">
+    Pelanggan
+</x-nav-link>
 </div>
