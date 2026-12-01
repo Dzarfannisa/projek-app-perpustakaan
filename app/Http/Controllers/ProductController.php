@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
@@ -15,8 +16,11 @@ class ProductController extends Controller
             'category_id' => 'required|exists:categories,id',
             'sku' => ['required', 'string', 'max:255', Rule::unique('products', 'sku')->ignore($product?->id)],
             'name' => 'required|string|max:255',
+            'brand' => 'nullable|string|max:100',
             'price' => 'required|integer|min:0',
+            'old_price' => 'nullable|integer|min:0',
             'stock' => 'required|integer|min:0',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
     }
 
@@ -33,7 +37,13 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
-        Product::create($request->validate($this->rules()));
+        $data = $request->validate($this->rules());
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('products', 'public');
+        }
+
+        Product::create($data);
         return redirect()->route('products.index')->with('success', 'Produk berhasil ditambahkan');
     }
 
@@ -47,12 +57,25 @@ class ProductController extends Controller
 
     public function update(Request $request, Product $product)
     {
-        $product->update($request->validate($this->rules($product)));
+        $data = $request->validate($this->rules($product));
+
+        if ($request->hasFile('image')) {
+            if ($product->image) {
+                Storage::disk('public')->delete($product->image);
+            }
+            $data['image'] = $request->file('image')->store('products', 'public');
+        }
+
+        $product->update($data);
         return redirect()->route('products.index')->with('success', 'Produk berhasil diperbarui');
     }
 
     public function destroy(Product $product)
     {
+        if ($product->image) {
+            Storage::disk('public')->delete($product->image);
+        }
+
         $product->delete();
         return redirect()->route('products.index')->with('success', 'Produk berhasil dihapus');
     }

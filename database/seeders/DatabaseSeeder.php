@@ -13,36 +13,35 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
-            'name' => 'Admin',
-            'email' => 'admin@toko.test',
-            'password' => Hash::make('password'),
-        ]);
+        User::firstOrCreate(
+            ['email' => 'kasir@toko.test'],
+            [
+                'name' => 'Beauty Advisor',
+                'password' => Hash::make('password'),
+            ]
+        );
 
-        $makanan = Category::create(['name' => 'Makanan', 'description' => 'Makanan dan roti']);
-        $minuman = Category::create(['name' => 'Minuman', 'description' => 'Minuman kemasan']);
-        $atk     = Category::create(['name' => 'Alat Tulis', 'description' => 'Perlengkapan sekolah']);
+        $skincare = Category::firstOrCreate(['name' => 'Skincare']);
+        $makeup   = Category::firstOrCreate(['name' => 'Makeup']);
+        $bodycare = Category::firstOrCreate(['name' => 'Body & Lip Care']);
+        $tools    = Category::firstOrCreate(['name' => 'Beauty Tools']);
 
-        $items = [
-            [$makanan, 'MKN-001', 'Roti Tawar', 15000, 30],
-            [$makanan, 'MKN-002', 'Mie Instan', 3500, 100],
-            [$minuman, 'MNM-001', 'Air Mineral', 4000, 80],
-            [$minuman, 'MNM-002', 'Teh Botol', 5000, 60],
-            [$atk, 'ATK-001', 'Pulpen', 3000, 50],
-            [$atk, 'ATK-002', 'Buku Tulis', 7000, 40],
+        $products = [
+            ['sku' => 'SKN-001', 'category_id' => $skincare->id, 'name' => 'COSRX Low pH Good Morning Cleanser 50ml', 'price' => 48500, 'stock' => 25],
+            ['sku' => 'SKN-002', 'category_id' => $skincare->id, 'name' => 'LANEIGE Cream Skin Cerapeptide Refiner 170ml', 'price' => 357000, 'stock' => 12],
+            ['sku' => 'SKN-003', 'category_id' => $skincare->id, 'name' => 'SKINTIFIC 5X Ceramide Barrier Moisture Gel 30g', 'price' => 139000, 'stock' => 30],
+            ['sku' => 'SKN-004', 'category_id' => $skincare->id, 'name' => 'AZARINE Hydrasoothe Sunscreen Gel SPF45', 'price' => 65000, 'stock' => 40],
+            ['sku' => 'MKP-001', 'category_id' => $makeup->id,   'name' => 'MAYBELLINE Superstay Vinyl Ink Lip Cream', 'price' => 119000, 'stock' => 20],
+            ['sku' => 'MKP-002', 'category_id' => $makeup->id,   'name' => 'MAKE OVER Powerstay Matte Powder Foundation', 'price' => 185000, 'stock' => 15],
+            ['sku' => 'BDY-001', 'category_id' => $bodycare->id, 'name' => 'MEDIHEAL Pantenolips Healbalm 10ml', 'price' => 49500, 'stock' => 35],
+            ['sku' => 'TLS-001', 'category_id' => $tools->id,    'name' => 'DERMA ANGEL Acne Beauty Patch Hologram (12s)', 'price' => 19500, 'stock' => 50],
         ];
 
-        foreach ($items as [$category, $sku, $name, $price, $stock]) {
-            Product::create([
-                'category_id' => $category->id,
-                'sku' => $sku,
-                'name' => $name,
-                'price' => $price,
-                'stock' => $stock,
-            ]);
+        foreach ($products as $item) {
+            Product::updateOrCreate(['sku' => $item['sku']], $item);
         }
 
-        Customer::create(['name' => 'Bany', 'phone' => '08123456789', 'address' => 'Surabaya']);
-        Customer::create(['name' => 'Dewanda', 'phone' => '08129876543', 'address' => 'Sidoarjo']);
+        Customer::firstOrCreate(['phone' => '081234567890'], ['name' => 'Nadia Putri (VIP Member)']);
+        Customer::firstOrCreate(['phone' => '081298765432'], ['name' => 'Alya Rahma']);
     }
 }
