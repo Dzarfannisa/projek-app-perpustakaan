@@ -12,11 +12,18 @@
     </x-nav-link>
 
     <x-nav-link :href="route('customers.index')" :active="request()->routeIs('customers.*')">
-    Pelanggan
-</x-nav-link>
+        Pelanggan
+    </x-nav-link>
 
-<x-nav-link :href="route('pos.index')" :active="request()->routeIs('pos.*')">
-    Kasir
-</x-nav-link>
+    <x-nav-link :href="route('pos.index')" :active="request()->routeIs('pos.*')">
+        Kasir
+    </x-nav-link>
 
+    <x-nav-link :href="route('transactions.index')" :active="request()->routeIs('transactions.index') || request()->routeIs('transactions.show')">
+        Riwayat
+    </x-nav-link>
+
+    <x-nav-link :href="route('transactions.report')" :active="request()->routeIs('transactions.report')">
+        Laporan
+    </x-nav-link>
 </div>

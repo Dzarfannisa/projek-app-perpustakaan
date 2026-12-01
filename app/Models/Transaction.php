@@ -7,13 +7,23 @@ use Illuminate\Database\Eloquent\Model;
 class Transaction extends Model
 {
     protected $fillable = [
-        'invoice_code', 'user_id', 'customer_id',
-        'total_amount', 'paid_amount', 'change_amount', 'transaction_date',
+        'invoice_code',
+        'user_id',
+        'customer_id',
+        'total_amount',
+        'paid_amount',
+        'change_amount',
+        'transaction_date',
     ];
 
     protected $casts = [
         'transaction_date' => 'datetime',
     ];
+
+    public function details()
+    {
+        return $this->hasMany(TransactionDetail::class);
+    }
 
     public function user()
     {
@@ -23,10 +33,5 @@ class Transaction extends Model
     public function customer()
     {
         return $this->belongsTo(Customer::class);
-    }
-
-    public function details()
-    {
-        return $this->hasMany(TransactionDetail::class);
     }
 }

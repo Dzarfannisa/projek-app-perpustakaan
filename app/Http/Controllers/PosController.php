@@ -79,7 +79,7 @@ class PosController extends Controller
             return $transaction;
         });
 
-        return redirect()->route('pos.index')
+        return redirect()->route('transactions.show', $transaction)
             ->with('success', "Transaksi {$transaction->invoice_code} berhasil. Kembalian: Rp "
                 . number_format($transaction->change_amount, 0, ',', '.'));
     }
