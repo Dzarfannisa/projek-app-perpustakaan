@@ -14,4 +14,9 @@
     <x-nav-link :href="route('customers.index')" :active="request()->routeIs('customers.*')">
     Pelanggan
 </x-nav-link>
+
+<x-nav-link :href="route('pos.index')" :active="request()->routeIs('pos.*')">
+    Kasir
+</x-nav-link>
+
 </div>
