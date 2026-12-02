@@ -107,3 +107,21 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
     .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Tombol dan area akun di header */
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.btn-ghost { border: 1.5px solid var(--accent); color: var(--accent-dark); padding: 8px 20px; border-radius: 999px; font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.btn-ghost:hover { background: var(--surface); }
+.hello { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.logout-form { display: inline; }
+.logout-form button { color: var(--muted); font-size: .85rem; text-decoration: underline; }
+.logout-form button:hover { color: var(--ink); }
+
+/* Pesan notifikasi */
+.flash { padding: 12px 0; font-size: .9rem; }
+.flash.error { background: #FFF1F2; color: #9F1239; border-bottom: 1px solid #FECDD3; }
+.flash.success { background: #ECFDF5; color: #166534; border-bottom: 1px solid #BBF7D0; }
+
+@media (max-width: 720px) {
+    .header-actions { margin-left: auto; }
+    .hello { display: none; }
+}

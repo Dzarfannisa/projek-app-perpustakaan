@@ -25,11 +25,22 @@
         </form>
 
         <div class="header-actions">
-            @auth
-                <a href="{{ route('dashboard') }}" class="btn-login">Dashboard</a>
-            @else
+            @guest
                 <a href="{{ route('login') }}" class="btn-login">Masuk</a>
-            @endauth
+                <a href="{{ route('register') }}" class="btn-ghost">Daftar</a>
+            @else
+                @if (auth()->user()->isAdmin())
+                    <a href="{{ route('dashboard') }}" class="btn-login">Dashboard</a>
+                @else
+                    <span class="hello">Halo, {{ \Illuminate\Support\Str::before(auth()->user()->name, ' ') }}</span>
+                    <a href="{{ route('profile.edit') }}" class="btn-ghost">Profil</a>
+                @endif
+
+                <form method="POST" action="{{ route('logout') }}" class="logout-form">
+                    @csrf
+                    <button type="submit">Keluar</button>
+                </form>
+            @endguest
         </div>
     </div>
 
@@ -47,6 +58,13 @@
     </nav>
 </header>
 
+@if (session('error'))
+    <div class="flash error"><div class="container">{{ session('error') }}</div></div>
+@endif
+@if (session('success'))
+    <div class="flash success"><div class="container">{{ session('success') }}</div></div>
+@endif
+
 <main>
     @yield('content')
 </main>
@@ -57,7 +75,6 @@
             <strong class="logo small">Beauty <span>and</span> the Beast</strong>
             <p>Produk kecantikan pilihan dengan harga yang jelas.</p>
         </div>
-        <a href="{{ route('login') }}">Masuk admin</a>
     </div>
     <p class="copy">&copy; {{ date('Y') }} {{ config('app.name') }}</p>
 </footer>
