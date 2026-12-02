@@ -125,3 +125,37 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
     .header-actions { margin-left: auto; }
     .hello { display: none; }
 }
+/* Kartu sebagai tautan */
+a.card { color: inherit; transition: box-shadow .2s, transform .2s; }
+a.card:hover { box-shadow: 0 8px 24px rgba(136, 19, 55, .12); transform: translateY(-2px); }
+
+/* Halaman detail */
+.detail { padding: 28px 0 72px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .85rem; color: var(--muted); margin-bottom: 24px; }
+.crumbs a:hover { color: var(--ink); text-decoration: underline; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.detail-media { aspect-ratio: 1; background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.detail-media img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
+.detail-info h1 { font-family: var(--font-head); font-size: 1.9rem; line-height: 1.25; color: var(--text); margin: 6px 0 14px; }
+.detail-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.detail-price strong { font-size: 1.7rem; color: var(--accent-dark); }
+.detail-price s { color: var(--muted); }
+.detail-meta { border-top: 1px solid var(--line); margin-bottom: 24px; }
+.detail-meta > div { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.detail-meta dt { width: 90px; color: var(--muted); }
+.buy-box { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.buy-form { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.buy-form label { color: var(--muted); font-size: .9rem; }
+.buy-form input { width: 76px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; }
+.buy-form input:focus { outline: none; border-color: var(--accent); }
+.btn-buy { display: inline-block; background: var(--accent); color: #fff; padding: 13px 32px; border-radius: 999px; font-weight: 600; text-align: center; }
+.btn-buy:hover { background: var(--accent-dark); }
+.btn-buy:disabled { background: #E9D5DA; color: #8B7279; cursor: not-allowed; }
+.hint { font-size: .88rem; color: var(--muted); }
+.hint a { color: var(--accent-dark); text-decoration: underline; }
+.related-title { margin: 56px 0 18px; }
+
+@media (max-width: 720px) {
+    .detail-grid { grid-template-columns: 1fr; gap: 24px; }
+    .detail-info h1 { font-size: 1.5rem; }
+}

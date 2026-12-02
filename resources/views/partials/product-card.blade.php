@@ -1,5 +1,5 @@
 {{-- Butuh variabel $product (model Product) --}}
-<article class="card">
+<a href="{{ route('shop.product', $product) }}" class="card">
     <div class="card-media">
         @if ($product->image_url)
             <img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy">
@@ -34,4 +34,4 @@
             <span class="stock ok">Stok tersedia</span>
         @endif
     </div>
-</article>
+</a>

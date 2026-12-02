@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Route;
 
 // Etalase publik (pengunjung dan pelanggan)
 Route::get('/', [ShopController::class, 'home'])->name('shop.home');
+Route::get('/produk/{product}', [ShopController::class, 'show'])->name('shop.product');
 
 // Setelah login: admin ke dashboard, pelanggan kembali ke etalase
 Route::get('/dashboard', function (Request $request) {

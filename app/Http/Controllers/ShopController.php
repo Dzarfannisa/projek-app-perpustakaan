@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ShopController extends Controller
 {
@@ -53,6 +54,29 @@ class ShopController extends Controller
                 'new'   => ['label' => 'Baru masuk',   'items' => Product::with('category')->latest()->take(12)->get()],
                 'promo' => ['label' => 'Sedang promo', 'items' => (clone $promo)->take(12)->get()],
             ],
+        ]);
+    }
+
+    public function show(Product $product)
+    {
+        // Simpan alamat ini supaya setelah login pengunjung kembali ke produk yang dibuka
+        if (! Auth::check()) {
+            session(['url.intended' => url()->current()]);
+        }
+
+        $product->load('category');
+
+        $related = Product::where('category_id', $product->category_id)
+            ->where('id', '!=', $product->id)
+            ->where('stock', '>', 0)
+            ->latest()
+            ->take(4)
+            ->get();
+
+        return view('shop.show', [
+            'product'    => $product,
+            'related'    => $related,
+            'categories' => Category::orderBy('name')->get(),
         ]);
     }
 }
