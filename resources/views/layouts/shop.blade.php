@@ -32,6 +32,13 @@
                 @if (auth()->user()->isAdmin())
                     <a href="{{ route('dashboard') }}" class="btn-login">Dashboard</a>
                 @else
+                                    <a href="{{ route('orders.index') }}" class="cart-link">Pesanan</a>
+                    <a href="{{ route('cart.index') }}" class="cart-link">
+                        Keranjang
+                        @if (array_sum(session('cart', [])) > 0)
+                            <span class="cart-badge">{{ array_sum(session('cart', [])) }}</span>
+                        @endif
+                    </a>
                     <span class="hello">Halo, {{ \Illuminate\Support\Str::before(auth()->user()->name, ' ') }}</span>
                     <a href="{{ route('profile.edit') }}" class="btn-ghost">Profil</a>
                 @endif

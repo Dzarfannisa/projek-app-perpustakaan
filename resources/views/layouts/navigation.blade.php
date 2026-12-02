@@ -117,6 +117,12 @@
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('pos.index')" :active="request()->routeIs('pos.*')">
                     Kasir
+                                            <x-nav-link :href="route('admin.orders.index')" :active="request()->routeIs('admin.orders.*')">
+                                       <x-responsive-nav-link :href="route('admin.orders.index')" :active="request()->routeIs('admin.orders.*')">
+                    Pesanan
+                </x-responsive-nav-link>
+                                            Pesanan
+                        </x-nav-link>
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('transactions.index')" :active="request()->routeIs('transactions.index') || request()->routeIs('transactions.show')">
                     Riwayat

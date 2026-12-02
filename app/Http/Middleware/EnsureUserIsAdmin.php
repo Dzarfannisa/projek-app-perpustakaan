@@ -10,9 +10,11 @@ class EnsureUserIsAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (! $request->user()?->isAdmin()) {
-            return redirect()->route('shop.home')
-                ->with('error', 'Halaman itu khusus admin.');
+        /** @var \App\Models\User|null $user */
+        $user = $request->user();
+
+        if (! $user || ! $user->isAdmin()) {
+            abort(403);
         }
 
         return $next($request);
