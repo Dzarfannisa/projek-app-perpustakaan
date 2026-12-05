@@ -6,14 +6,33 @@
 <section class="container cart-page">
     <p class="hint"><a href="{{ route('shop.home') }}">← Kembali belanja</a></p>
 
+    @if (session('success'))
+        <div class="alert-success" style="margin-bottom: 16px;">
+            {{ session('success') }}
+        </div>
+    @endif
+
     @if (session('error'))
         <p class="field-error">{{ session('error') }}</p>
+    @endif
+
+    @if ($errors->any())
+        <div class="field-error" style="margin-bottom: 12px;">
+            @foreach ($errors->all() as $error)
+                <div>{{ $error }}</div>
+            @endforeach
+        </div>
     @endif
 
     <div class="cart-layout order-layout">
         <div>
             @if ($product->image)
-                <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" style="max-width:100%;border-radius:16px;">
+                <img
+                    src="{{ asset('storage/' . $product->image) }}"
+                    alt="{{ $product->name }}"
+                    style="max-width: 100%; border-radius: 16px; display: block;"
+                    onerror="this.style.display='none';"
+                >
             @endif
         </div>
 
@@ -21,13 +40,19 @@
             @if ($product->brand)
                 <p class="hint">{{ $product->brand }}</p>
             @endif
+
             <h1 class="page-title">{{ $product->name }}</h1>
-            <p class="hint">{{ $product->category->name ?? '' }}</p>
+
+            @if ($product->category?->name)
+                <p class="hint">{{ $product->category->name }}</p>
+            @endif
 
             <p class="pay-total">
                 Rp{{ number_format($product->price, 0, ',', '.') }}
                 @if ($product->old_price && $product->old_price > $product->price)
-                    <s style="font-size:.6em;color:#888;">Rp{{ number_format($product->old_price, 0, ',', '.') }}</s>
+                    <s style="font-size: 0.6em; color: #888;">
+                        Rp{{ number_format($product->old_price, 0, ',', '.') }}
+                    </s>
                 @endif
             </p>
 
@@ -35,9 +60,19 @@
                 <p class="hint">Stok tersisa: {{ $product->stock }}</p>
 
                 @auth
-                    <form method="POST" action="{{ route('cart.add', $product) }}">
+                    <form method="POST" action="{{ route('cart.add', $product) }}" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                         @csrf
-                        <input type="number" name="quantity" value="1" min="1" max="{{ $product->stock }}" style="width:80px;">
+                        <label for="quantity" class="sr-only">Jumlah</label>
+                        <input
+                            id="quantity"
+                            type="number"
+                            name="quantity"
+                            value="{{ old('quantity', 1) }}"
+                            min="1"
+                            max="{{ $product->stock }}"
+                            required
+                            style="width: 80px;"
+                        >
                         <button type="submit" class="btn-buy">Tambah ke keranjang</button>
                     </form>
                 @else
